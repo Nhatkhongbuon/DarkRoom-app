@@ -1,0 +1,35 @@
+# DarkRoom
+
+App chỉnh màu ảnh cho Android và Windows, mở được cả ảnh RAW. Mọi thứ chạy trên máy của bạn, không cần tài khoản. App miễn phí và
+không thương mại. Trang này chỉ chứa bản cài, không có mã nguồn của app.
+
+**[Tải bản mới nhất](https://github.com/Nhatkhongbuon/DarkRoom-app/releases/latest)**
+
+## Cài lần đầu
+
+**Android 8 trở lên** (điện thoại 64 bit): tải tệp `.apk`, mở nó và cho phép cài từ nguồn này. Nếu máy Galaxy chặn, tạm tắt *Tự động
+chặn* trong Cài đặt > Bảo mật và riêng tư, rồi bật lại sau khi cài.
+
+**Windows 10 và 11**: tải tệp `.msi` và mở nó. Bộ cài chưa có chữ ký số nên Windows có thể cảnh báo; chọn *Thông tin thêm* rồi *Vẫn chạy*.
+
+Chỉ tải app từ trang này. Từ lần sau, app tự tìm bản mới ở đây và hỏi trước khi cài.
+
+## Internet và quyền riêng tư
+
+App chỉ dùng internet để tìm bản mới, tải mô hình AI khi bạn cần tới, và đồng bộ giữa hai máy của chính bạn nếu bạn bật. Ảnh không
+được gửi cho người làm app.
+
+Mỗi người dùng một mã ghép đôi riêng cho các máy của mình. Ghép đôi là giữ chung cả thư viện, không phải để chia sẻ ảnh với bạn bè.
+
+## Nguồn và giấy phép
+
+[NOTICE.md](NOTICE.md) ghi nguồn của các bảng màu, phông chữ, logo, thư viện và mô hình AI. Một số bảng màu và mô hình không cho phép
+bán, nên không được bán app này. Mô hình khử nhiễu theo GPL-3.0; cách tạo ra tệp đó ở [models](models).
+
+DarkRoom không liên kết với Fujifilm, Sony, Ricoh, Sigma hay hãng máy ảnh nào khác.
+
+## In English
+
+DarkRoom is a free photo editor for Android and Windows that also opens RAW files. Download the `.apk` or the `.msi` from the
+[latest release](https://github.com/Nhatkhongbuon/DarkRoom-app/releases/latest). It finds later versions by itself. The app is in
+Vietnamese and can be switched to English in its menu.
