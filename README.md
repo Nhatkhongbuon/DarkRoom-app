@@ -3,7 +3,10 @@
 App chỉnh màu ảnh cho Android và Windows, mở được cả ảnh RAW. Mọi thứ chạy trên máy của bạn, không cần tài khoản. App miễn phí và
 không thương mại. Trang này chỉ chứa bản cài, không có mã nguồn của app.
 
-**[Tải bản mới nhất](https://github.com/Nhatkhongbuon/DarkRoom-app/releases/latest)**
+**[Tải DarkRoom](https://github.com/Nhatkhongbuon/DarkRoom-app/releases)**
+
+Lấy tệp ở bản trên cùng: `.apk` cho Android, `.msi` cho Windows. Có bản chỉ dành cho một loại máy. Nếu bản đó không có tệp cho máy của
+bạn, hãy lấy ở bản gần nhất bên dưới có tệp đó.
 
 ## Cài lần đầu
 
@@ -31,5 +34,5 @@ DarkRoom không liên kết với Fujifilm, Sony, Ricoh, Sigma hay hãng máy �
 ## In English
 
 DarkRoom is a free photo editor for Android and Windows that also opens RAW files. Download the `.apk` or the `.msi` from the
-[latest release](https://github.com/Nhatkhongbuon/DarkRoom-app/releases/latest). It finds later versions by itself. The app is in
-Vietnamese and can be switched to English in its menu.
+newest of the [releases](https://github.com/Nhatkhongbuon/DarkRoom-app/releases) that has it, as some are for one kind of device only.
+The app finds later versions by itself. It is in Vietnamese and can be switched to English in its menu.
