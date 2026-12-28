@@ -31,6 +31,7 @@ Bức tranh cậu bé đội tóc giả trong `docs/people.jpg` và `desktop/src
 | Phần | Nguồn | Giấy phép |
 | --- | --- | --- |
 | Đọc ảnh RAW (`native/raw`, `libdarkroom_raw.so`) | [storytold/lightcraft](https://github.com/storytold/lightcraft) (`lightcraft-raw`, `lightcraft-raster`, `lightcraft-color`) và các thư viện Rust đi kèm, ghi trong `native/raw/Cargo.lock` | MIT hoặc Apache-2.0 |
+| Mở ảnh HEIC trong bản Windows (`native/raw/src/heic.rs`, `darkroom_raw.dll`) | [heic-rs](https://github.com/tbraun96/heic-rs) 0.1.4, gọi qua `craft-heif` của [storytold/craft-libs](https://github.com/storytold/craft-libs) | MIT hoặc Apache-2.0. Giấy phép này là của mã nguồn, không gồm bằng sáng chế của chuẩn nén HEVC mà ảnh HEIC dùng |
 | Công thức các công cụ chỉnh ảnh và đường tông mặc định của ảnh RAW (`imaging/Tone.kt`, `imaging/ToneCurve.kt`, `imaging/ColorTools.kt`, `imaging/Develop.kt`, `imaging/EditShader.kt`) | Viết lại bằng Kotlin và GLSL theo LightCraft | MIT hoặc Apache-2.0 |
 | Màu của từng máy ảnh khi đọc RAW | Bảng đo [rawtoaces-data](https://github.com/AcademySoftwareFoundation/rawtoaces-data) có sẵn trong LightCraft | Apache-2.0 |
 | Cách bố trí màn hình chỉnh ảnh (`ui/Editor.kt`, `ui/EditSlider.kt`, `ui/CurvePanel.kt`, `ui/ColorPanels.kt`) | Viết riêng bằng Compose, theo bố cục của [bearcraft-studios/lightcraft-android](https://github.com/bearcraft-studios/lightcraft-android) | MIT hoặc Apache-2.0 |
@@ -42,6 +43,7 @@ Bức tranh cậu bé đội tóc giả trong `docs/people.jpg` và `desktop/src
 | Giao diện của bản Windows | [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) và [Skiko](https://github.com/JetBrains/skiko) | Apache-2.0, trong đó có Skia theo BSD 3-Clause |
 | Phông chữ của bản Windows (`desktop/src/main/resources/fonts`) | [Roboto](https://github.com/googlefonts/roboto-2) và [Noto Serif](https://github.com/notofonts/latin-greek-cyrillic), là các phông mà điện thoại Android có sẵn | Apache-2.0 và SIL OFL 1.1 |
 | Chạy mô hình AI trên máy | [ONNX Runtime](https://github.com/microsoft/onnxruntime) 1.28.0 của Microsoft | MIT |
+| Thư viện C++ mà ONNX Runtime cần trên Windows (`msvcp140_1.dll`) | Microsoft Visual C++ 2015-2022 Redistributable, tệp gốc có chữ ký của Microsoft, lấy từ gói `javafx-graphics` 21.0.5 của [OpenJFX](https://openjfx.io) lúc build; không dùng phần nào khác của OpenJFX | [Điều khoản của Microsoft](https://visualstudio.microsoft.com/license-terms/) cho các tệp được phép đi kèm app |
 | Nối hai máy qua internet | [iroh](https://github.com/n0-computer/iroh) 2.0.0 của n0, gọi qua [JNA](https://github.com/java-native-access/jna) 5.19.1 | MIT hoặc Apache-2.0; JNA là Apache-2.0 hoặc LGPL 2.1 |
 | Làm sắc mép của vật thể tìm được (`imaging/SharpMask.kt`) | Viết riêng theo bài báo "Guided Image Filtering" của He, Sun và Tang | |
 

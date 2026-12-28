@@ -13,7 +13,8 @@ bạn, hãy lấy ở bản gần nhất bên dưới có tệp đó.
 **Android 8 trở lên** (điện thoại 64 bit): tải tệp `.apk`, mở nó và cho phép cài từ nguồn này. Nếu máy Galaxy chặn, tạm tắt *Tự động
 chặn* trong Cài đặt > Bảo mật và riêng tư, rồi bật lại sau khi cài.
 
-**Windows 10 và 11**: tải tệp `.msi` và mở nó. Bộ cài chưa có chữ ký số nên Windows có thể cảnh báo; chọn *Thông tin thêm* rồi *Vẫn chạy*.
+**Windows 10 và 11**: tải tệp `.msi` và mở nó, chọn thư mục cài rồi bấm *Cài đặt*. Bộ cài chưa có chữ ký số nên Windows có thể cảnh báo;
+chọn *Thông tin thêm* rồi *Vẫn chạy*.
 
 Chỉ tải app từ trang này. Từ lần sau, app tự tìm bản mới ở đây và hỏi trước khi cài.
 
