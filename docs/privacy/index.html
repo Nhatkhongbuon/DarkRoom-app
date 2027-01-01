@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Quyền riêng tư – Darkroom</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Darkroom gửi những gì, cho ai, giữ bao lâu, và cách xóa.">
+    <!-- Everything comes from this page's own server. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <link rel="alternate" hreflang="vi" href="https://nhatkhongbuon.github.io/DarkRoom-app/privacy/">
+    <link rel="alternate" hreflang="en" href="https://nhatkhongbuon.github.io/DarkRoom-app/en/privacy/">
+    <link rel="icon" href="../img/icon.svg">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung chính</a>
+<header class="bar wide">
+    <a class="name" href="../"><img src="../img/icon.svg" alt="" width="32" height="32">Darkroom</a>
+    <nav aria-label="Trang">
+        <a href="../en/privacy/" hreflang="en" lang="en">English</a>
+    </nav>
+</header>
+
+<main id="main" class="text wide">
+    <h1>Quyền riêng tư</h1>
+    <p class="quiet">Cập nhật ngày 1/1/2027. Áp dụng cho app Darkroom trên Google Play, app DarkRoom trên Windows và trang web này. Người làm app: Nhatkhongbuon trên GitHub.</p>
+
+    <div class="short">
+        <strong>Tóm tắt</strong>
+        <ul>
+            <li>Ảnh được chỉnh ngay trên máy và không được gửi cho người làm app.</li>
+            <li>Ảnh chỉ sang máy khác khi bạn ghép hai máy của mình để đồng bộ.</li>
+            <li>Không tài khoản, không quảng cáo, không bán dữ liệu.</li>
+            <li>App có đếm số máy đang dùng mỗi ngày, không kèm tên hay mã máy. Phần này không tắt được.</li>
+        </ul>
+    </div>
+
+    <h2 id="photos">Ảnh và quyền trên máy</h2>
+    <p>App đọc ảnh để hiện và chỉnh, không sửa hay xóa ảnh gốc. Phần chỉnh, ảnh nhỏ và một số bản chép nằm trong bộ nhớ riêng của app.</p>
+    <p>Trên Android, app xin quyền xem ảnh để hiện trang nhập ảnh. Bạn từ chối thì vẫn chọn được từng ảnh bằng trình chọn của máy. Ảnh xuất ra giữ thông tin chụp nhưng không có vị trí, trừ khi bạn bật Thông tin vị trí; chỉ lúc đó app mới xin quyền đọc vị trí của ảnh.</p>
+
+    <h2 id="count">Đếm số máy đang dùng</h2>
+    <p>Mỗi ngày một lần khi bạn mở app, và ngay sau khi app được nâng cấp, app gửi cho máy chủ của người làm app:</p>
+    <ul>
+        <li>loại app: bản Google Play hay bản Windows;</li>
+        <li>phiên bản app, và phiên bản ở lần báo trước;</li>
+        <li>số ngày từ lần báo trước.</li>
+    </ul>
+    <p>Không có tên, mã máy, tài khoản hay ảnh. Máy chủ chỉ giữ số đếm cộng chung, nên không biết máy nào là của bạn và không có dữ liệu riêng của bạn để xóa. Phần này không tắt được trong app.</p>
+
+    <h2 id="notices">Thông báo và trả lời câu hỏi</h2>
+    <p>App hỏi máy chủ của người làm app xem có thông báo mới không. Khi đó app không gửi gì về bạn hay máy của bạn, và mọi máy nhận cùng một nội dung.</p>
+    <p>Một thông báo có thể là câu hỏi. Nếu bạn viết trả lời và bấm Gửi, người làm app nhận lời nhắn đó, biết nó trả lời câu hỏi nào và ngày nhận, không biết ai gửi. Lời nhắn được giữ cho tới khi người làm app xóa. Đừng viết thông tin riêng tư vào đó nếu bạn không muốn chia sẻ.</p>
+
+    <h2 id="sync">Đồng bộ giữa hai máy của bạn</h2>
+    <p>Phần này chỉ chạy sau khi bạn nhập mã 12 số và bấm Đồng ý. Từ đó ảnh đã nhập vào app, phần chỉnh, màu đã lưu và chữ ký đi giữa hai máy, được mã hóa từ máy này tới máy kia. Hai máy cũng cho nhau biết tên máy. Người làm app không nhận được gì trong số này.</p>
+    <p>Khi hai máy ở khác mạng, chúng tìm và nối với nhau qua máy chủ của iroh, một dịch vụ bên ngoài. Dịch vụ này thấy địa chỉ mạng và mã kết nối của hai máy, và có thể chuyển giúp dữ liệu đã mã hóa, nhưng không đọc được nội dung. Bạn tắt được kiểu nối qua internet trong mục Đồng bộ với máy khác.</p>
+    <p>Gỡ ghép đôi thì hai máy ngừng đồng bộ. Ảnh đã sang máy kia vẫn ở đó cho tới khi bạn xóa.</p>
+
+    <h2 id="trials">Nhận bản thử sớm, chỉ có trên Windows</h2>
+    <p>Mục này lúc đầu tắt. Khi bạn bật, app gửi mã 12 số, loại máy và tên máy cho máy chủ của người làm app mỗi lần tìm bản mới. Máy chủ giữ chúng cùng ngày bật và ngày hỏi gần nhất để chọn máy được thử, và người làm app có thể ghi thêm máy đó của ai.</p>
+    <p>Khi bạn tắt mục này, tất cả được xóa khỏi máy chủ. Hãy tắt trước khi gỡ app, vì app đã gỡ thì không báo được nữa.</p>
+
+    <h2 id="models">Tải mô hình AI và bản mới</h2>
+    <p>Các công cụ AI chạy trên máy của bạn. Ở lần đầu, app hỏi rồi tải mô hình từ GitHub. Ảnh không được gửi đi.</p>
+    <p>Bản Windows tìm và tải bản mới từ GitHub. Bản Android cập nhật qua Google Play. Như khi bạn mở một trang web, GitHub và Google thấy địa chỉ mạng của máy.</p>
+
+    <h2 id="differences">Bản Google Play và bản Windows khác nhau thế nào</h2>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="differences">
+        <table>
+            <thead><tr><th scope="col">Phần</th><th scope="col">Google Play</th><th scope="col">Windows</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Đếm số máy</th><td>Có</td><td>Có</td></tr>
+                <tr><th scope="row">Hỏi thông báo khi app đang đóng</th><td>Khoảng 3 giờ một lần, trừ ban đêm</td><td>Không</td></tr>
+                <tr><th scope="row">Tìm bản mới ở</th><td>Google Play</td><td>GitHub</td></tr>
+                <tr><th scope="row">Nhận bản thử sớm</th><td>Không có</td><td>Có, lúc đầu tắt</td></tr>
+                <tr><th scope="row">Trang Donate</th><td>Không có</td><td>Có, chỉ hiện mã chuyển khoản, app không nối tới ngân hàng</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="others">Ai khác có thể thấy dữ liệu</h2>
+    <p>Máy chủ của người làm app chạy trên Cloudflare. Nó dùng địa chỉ mạng trong chốc lát để chặn việc gửi quá nhiều lần, và không lưu lại. Cloudflare, GitHub, Google Play và iroh xử lý địa chỉ mạng theo chính sách riêng của họ. Kết nối tới các máy chủ này đều được mã hóa.</p>
+    <p>Trang web này không dùng cookie hay mã theo dõi. Nó nằm trên GitHub Pages, và GitHub có thể ghi lại địa chỉ mạng của người xem để giữ an toàn.</p>
+
+    <h2 id="deleting">Xóa dữ liệu</h2>
+    <ul>
+        <li><strong>Android:</strong> gỡ app, hoặc xóa dữ liệu của app trong Cài đặt của máy. Ảnh bạn đã xuất vẫn còn trong thư viện.</li>
+        <li><strong>Windows:</strong> gỡ app không xóa thư viện. Muốn xóa hết, hãy gỡ app rồi xóa thư mục <code>%LOCALAPPDATA%\DarkRoom</code>.</li>
+        <li><strong>Trên máy chủ:</strong> tắt Nhận bản thử sớm để xóa dữ liệu của mục đó. Muốn xóa một lời nhắn đã gửi, hãy liên hệ và cho biết nội dung cùng ngày gửi.</li>
+    </ul>
+
+    <h2 id="contact">Liên hệ và thay đổi</h2>
+    <p>Hỏi về quyền riêng tư ở <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">trang hỗ trợ trên GitHub</a>. Trang đó công khai, nên đừng viết thông tin riêng tư. Khi app gửi thêm hay bớt điều gì, trang này được sửa và đổi ngày ở trên.</p>
+</main>
+
+<footer>
+    <div class="wide">
+        <nav aria-label="Cuối trang">
+            <a href="../">Trang chính</a>
+            <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">Hỗ trợ</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

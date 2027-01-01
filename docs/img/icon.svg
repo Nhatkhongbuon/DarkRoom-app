@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="116" fill="#de2416"/>
+    <g transform="translate(260 256) scale(.8) translate(-265 -256)">
+        <path fill="#fff3ea" fill-rule="evenodd" d="M120 96H272A160 160 0 0 1 272 416H120A32 32 0 0 1 88 384V128A32 32 0 0 1 120 96ZM120 116h16a8 8 0 0 1 8 8v24a8 8 0 0 1 -8 8h-16a8 8 0 0 1 -8 -8v-24a8 8 0 0 1 8 -8zM120 196h16a8 8 0 0 1 8 8v24a8 8 0 0 1 -8 8h-16a8 8 0 0 1 -8 -8v-24a8 8 0 0 1 8 -8zM120 276h16a8 8 0 0 1 8 8v24a8 8 0 0 1 -8 8h-16a8 8 0 0 1 -8 -8v-24a8 8 0 0 1 8 -8zM120 356h16a8 8 0 0 1 8 8v24a8 8 0 0 1 -8 8h-16a8 8 0 0 1 -8 -8v-24a8 8 0 0 1 8 -8z"/>
+        <circle cx="272" cy="256" r="101" fill="#1c0b0a"/>
+        <circle cx="272" cy="256" r="48" fill="#ff4a2e"/>
+        <path fill="none" stroke="#fff3ea" stroke-width="13" stroke-linecap="round" d="M198 243A75 75 0 0 1 246 185.5"/>
+    </g>
+</svg>
