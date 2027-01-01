@@ -6,24 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A free photo editor for Windows, coming soon to Google Play. Opens RAW photos, removes objects with AI on your own device, needs no account.">
     <!-- Everything comes from this page's own server. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://darkroom-count.darkroom-count.workers.dev; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <link rel="alternate" hreflang="vi" href="https://nhatkhongbuon.github.io/DarkRoom-app/">
     <link rel="alternate" hreflang="en" href="https://nhatkhongbuon.github.io/DarkRoom-app/en/">
     <link rel="icon" href="../img/icon.svg">
+    <link rel="stylesheet" href="../font/inter.css">
     <link rel="stylesheet" href="../style.css">
     <script src="../compare.js" defer></script>
+    <script src="../ask.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
-<header class="bar wide">
-    <a class="name" href="./"><img src="../img/icon.svg" alt="" width="32" height="32">Darkroom</a>
-    <nav aria-label="Page">
-        <a class="inside" href="#features">Features</a>
-        <a class="inside" href="#get">Download</a>
-        <a class="inside" href="#questions">Questions</a>
-        <a href="../" hreflang="vi" lang="vi">Tiếng Việt</a>
-    </nav>
+<header class="bar">
+    <div class="wide">
+        <a class="name" href="./"><img src="../img/icon.svg" alt="" width="32" height="32">Darkroom</a>
+        <nav aria-label="Page">
+            <a class="inside" href="#features">Features</a>
+            <a class="inside" href="#get">Download</a>
+            <a class="inside" href="#questions">Questions</a>
+            <a href="../" hreflang="vi" lang="vi">Tiếng Việt</a>
+        </nav>
+    </div>
 </header>
 
 <main id="main">
@@ -33,38 +37,33 @@
             <p>Darkroom is a free photo editor that needs no account. Your originals always stay as they are.</p>
             <div class="ways">
                 <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Download for Windows</a>
+                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Download the Android beta</a>
                 <span class="soon">Coming soon to Google Play</span>
             </div>
         </div>
-        <div>
+        <div class="both">
+            <img src="../img/pc-train-en.jpg" alt="Darkroom on Windows: a photo of a train in the middle, the sliders for light and colour on the right" width="1424" height="861">
+            <img src="../img/phone-light-en.jpg" alt="Darkroom on a phone: a photo of an alley above, the sliders for light below" width="540" height="1170">
+        </div>
+        <p class="note">Taken from the running app: the one for Windows, and the one for Android that is coming to Google Play.</p>
+    </div>
+
+    <section id="features" class="tiles wide" aria-label="Features">
+        <div class="feature">
+            <div class="words">
+                <h2>Drag to see the difference</h2>
+                <p>The photo was edited with the sliders of Darkroom.</p>
+            </div>
             <figure class="compare">
-                <img src="../img/alley-after.jpg" alt="An alley with a toy stall and a person in a conical hat, brighter and warmer after editing" width="853" height="1280">
-                <img class="first" src="../img/alley-before.jpg" alt="The alley before editing, in muted colours" width="853" height="1280">
+                <img src="../img/alley-after.jpg" alt="An alley with a toy stall and a person in a conical hat, brighter and warmer after editing" width="853" height="1280" loading="lazy">
+                <img class="first" src="../img/alley-before.jpg" alt="The alley before editing, in muted colours" width="853" height="1280" loading="lazy">
                 <span class="edge"></span>
                 <span class="tag before">Before</span>
                 <span class="tag after">After</span>
                 <input type="range" min="0" max="100" step="1" value="50" aria-label="Drag to compare the photo before and after editing">
             </figure>
-            <p class="note">Drag sideways to compare. The photo was edited with the sliders of Darkroom.</p>
         </div>
-    </div>
-
-    <section id="app" class="app wide">
-        <h2>The real app on computer and phone</h2>
-        <p class="quiet">The same tools, arranged to suit each screen.</p>
-        <div class="both">
-            <img src="../img/pc-train-en.jpg" alt="Darkroom on Windows: a photo of a train in the middle, the sliders for light and colour on the right" width="1424" height="861" loading="lazy">
-            <img src="../img/phone-light-en.jpg" alt="Darkroom on a phone: a photo of an alley above, the sliders for light below" width="540" height="1170" loading="lazy">
-        </div>
-        <p class="note">Taken from the running app: the one for Windows, and the one for Android that is coming to Google Play.</p>
-    </section>
-
-    <section id="features" class="wide" aria-label="Features">
         <div class="feature">
-            <div class="phones">
-                <img src="../img/phone-curve-en.jpg" alt="A curve drawn right on the photo of the alley" width="540" height="1170" loading="lazy">
-                <img src="../img/phone-mixer-en.jpg" alt="The colour mixer with eight colours and the saturation of blue" width="540" height="1170" loading="lazy">
-            </div>
             <div class="words">
                 <h2>Control over every detail</h2>
                 <p>Open RAW photos from many makers of cameras, and JPG, HEIC and PNG as well.</p>
@@ -75,19 +74,12 @@
                     <li>Apply a look to many photos and export them in one go</li>
                 </ul>
             </div>
-        </div>
-        <div class="feature">
-            <div>
-                <figure class="compare flat">
-                    <img src="../img/wires-after.jpg" alt="The same view without the large cables across the sky" width="1280" height="853" loading="lazy">
-                    <img class="first" src="../img/wires-before.jpg" alt="A train that comes through a street, with cables across the sky" width="1280" height="853" loading="lazy">
-                    <span class="edge"></span>
-                    <span class="tag before">Before</span>
-                    <span class="tag after">After</span>
-                    <input type="range" min="0" max="100" step="1" value="50" aria-label="Drag to compare the photo before and after editing">
-                </figure>
-                <p class="note">What the Remove tool really made of it: the large cables on the right are gone.</p>
+            <div class="phones">
+                <img src="../img/phone-curve-en.jpg" alt="A curve drawn right on the photo of the alley" width="540" height="1170" loading="lazy">
+                <img src="../img/phone-mixer-en.jpg" alt="The colour mixer with eight colours and the saturation of blue" width="540" height="1170" loading="lazy">
             </div>
+        </div>
+        <div class="feature large">
             <div class="words">
                 <h2>Remove objects with AI, offline</h2>
                 <p>Tap an object or paint over it, and AI fills in what was behind it.</p>
@@ -97,12 +89,17 @@
                     <li>AI also takes out noise, selects the subject and helps with portraits</li>
                 </ul>
             </div>
+            <figure class="compare">
+                <img src="../img/wires-after.jpg" alt="The same view without the large cables across the sky" width="1280" height="853" loading="lazy">
+                <img class="first" src="../img/wires-before.jpg" alt="A train that comes through a street, with cables across the sky" width="1280" height="853" loading="lazy">
+                <span class="edge"></span>
+                <span class="tag before">Before</span>
+                <span class="tag after">After</span>
+                <input type="range" min="0" max="100" step="1" value="50" aria-label="Drag to compare the photo before and after editing">
+            </figure>
+            <p class="note">What the Remove tool really made of it: the large cables on the right are gone.</p>
         </div>
-        <div class="feature">
-            <div class="both">
-                <img src="../img/pc-alley-en.jpg" alt="The photo of the alley open in Darkroom on a computer" width="1424" height="861" loading="lazy">
-                <img src="../img/phone-colour-en.jpg" alt="The same photo with the same edits on a phone" width="540" height="1170" loading="lazy">
-            </div>
+        <div class="feature large">
             <div class="words">
                 <h2>Carry on with your other device</h2>
                 <p>Pair your phone and your computer once, and both have your photos and edits.</p>
@@ -112,14 +109,18 @@
                     <li>Automatic, or only when you say so</li>
                 </ul>
             </div>
+            <div class="both">
+                <img src="../img/pc-alley-en.jpg" alt="The photo of the alley open in Darkroom on a computer" width="1424" height="861" loading="lazy">
+                <img src="../img/phone-colour-en.jpg" alt="The same photo with the same edits on a phone" width="540" height="1170" loading="lazy">
+            </div>
         </div>
-        <div class="feature">
-            <img class="tall" src="../img/street.jpg" alt="Sunlight in a street with many signs" width="853" height="1280" loading="lazy">
+        <div class="feature large side">
             <div class="words">
                 <h2>Your photos are yours</h2>
                 <p>No account, no ads. Photos are not sent to the author of the app, and only go to your other device if you turn on sync.</p>
                 <p>The app does count the devices that use it, without a name or device ID. <a href="privacy/">See what the app sends</a></p>
             </div>
+            <img class="tall" src="../img/street.jpg" alt="Sunlight in a street with many signs" width="853" height="1280" loading="lazy">
         </div>
     </section>
 
@@ -134,8 +135,8 @@
                 </div>
                 <div>
                     <h3>Android</h3>
-                    <p class="quiet">Darkroom is being prepared for Google Play. The link will be here once it is out.</p>
-                    <span class="soon">Coming soon to Google Play</span>
+                    <p class="quiet">The beta runs on 64-bit phones with Android 8 or later. On the download page, choose the file that ends in .apk and open it, and allow apps from this source when your phone asks. Darkroom is also coming soon to Google Play. That will be a separate app: edits made in the beta do not move to it by themselves.</p>
+                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Go to the download of the Android beta</a>
                 </div>
             </div>
         </div>
@@ -145,7 +146,7 @@
         <h2>Questions</h2>
         <details>
             <summary>Does Darkroom cost anything?</summary>
-            <p>No. The app is free, has no ads and sells nothing. The Windows app has a Donate page for those who want to support the author; all features are there without it.</p>
+            <p>No. The app is free, has no ads and sells nothing. The Windows app and the Android beta have a Donate page for those who want to support the author; all features are there without it.</p>
         </details>
         <details>
             <summary>Does the app change my originals?</summary>
@@ -167,7 +168,21 @@
             <summary>How do I switch the app to English?</summary>
             <p>Open the menu of the app and choose the language, which is called Ngôn ngữ in Vietnamese. The app has Vietnamese and English.</p>
         </details>
-        <p>To ask something else or report a problem, write on the <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">support page on GitHub</a>. Everyone can read it, so do not post private photos or your 12-digit code.</p>
+        <p>To ask something else or report a problem, send an email to <a href="mailto:darkroomvietnam@gmail.com">darkroomvietnam@gmail.com</a> or write on the <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">support page on GitHub</a>. Everyone can read what is on GitHub, so do not post private photos or your 12-digit code.</p>
+    </section>
+
+    <section id="ask" class="ask wide">
+        <h2>Ask a question</h2>
+        <p>The author of the app answers you by email.</p>
+        <form action="https://darkroom-count.darkroom-count.workers.dev/letter" method="post" data-sent="Sent. The answer will come by email, so have a look at your spam folder as well." data-wrong="Not sent: please check your email and your question." data-often="There are too many questions right now. Try again later, or write an email." data-failed="Not sent. Check your connection and try again, or write to darkroomvietnam@gmail.com.">
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <label for="question">Your question</label>
+            <textarea id="question" name="text" rows="5" maxlength="2000" required></textarea>
+            <button class="button">Send question</button>
+            <p role="status"></p>
+        </form>
+        <p class="note">Your email and question are only used to answer you. <a href="privacy/#letters">See where they are kept and how to delete them</a></p>
     </section>
 </main>
 
@@ -176,6 +191,7 @@
         <nav aria-label="End of the page">
             <a href="privacy/">Privacy</a>
             <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/blob/main/NOTICE.md">Sources and licences</a>
+            <a href="mailto:darkroomvietnam@gmail.com">Contact</a>
             <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">Support</a>
         </nav>
         <p>Darkroom is not affiliated with any maker of cameras. Google Play is a trademark of Google LLC, and Windows is a trademark of Microsoft.</p>

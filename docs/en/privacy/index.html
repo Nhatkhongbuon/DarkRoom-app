@@ -6,25 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="What Darkroom sends, to whom, how long it is kept, and how to delete it.">
     <!-- Everything comes from this page's own server. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <link rel="alternate" hreflang="vi" href="https://nhatkhongbuon.github.io/DarkRoom-app/privacy/">
     <link rel="alternate" hreflang="en" href="https://nhatkhongbuon.github.io/DarkRoom-app/en/privacy/">
     <link rel="icon" href="../../img/icon.svg">
+    <link rel="stylesheet" href="../../font/inter.css">
     <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
-<header class="bar wide">
-    <a class="name" href="../"><img src="../../img/icon.svg" alt="" width="32" height="32">Darkroom</a>
-    <nav aria-label="Page">
-        <a href="../../privacy/" hreflang="vi" lang="vi">Tiếng Việt</a>
-    </nav>
+<header class="bar">
+    <div class="wide">
+        <a class="name" href="../"><img src="../../img/icon.svg" alt="" width="32" height="32">Darkroom</a>
+        <nav aria-label="Page">
+            <a href="../../privacy/" hreflang="vi" lang="vi">Tiếng Việt</a>
+        </nav>
+    </div>
 </header>
 
 <main id="main" class="text wide">
     <h1>Privacy policy</h1>
-    <p class="quiet">Last changed on 1 January 2027. For the app Darkroom on Google Play, the app DarkRoom for Windows, and this website. The author of the app is Nhatkhongbuon on GitHub.</p>
+    <p class="quiet">Last changed on 2 January 2027. For the app Darkroom on Google Play, the Android beta from GitHub, the app DarkRoom for Windows, and this website. The author of the app is Nhatkhongbuon on GitHub.</p>
 
     <div class="short">
         <strong>In short</strong>
@@ -43,7 +46,7 @@
     <h2 id="count">Counting the devices in use</h2>
     <p>Once a day when you open the app, and right after an update, the app sends to the author's server:</p>
     <ul>
-        <li>which app it is: from Google Play or for Windows;</li>
+        <li>which app it is: from Google Play, the Android beta, or for Windows;</li>
         <li>the version of the app, and the version when it last did this;</li>
         <li>how many days ago it last did this.</li>
     </ul>
@@ -53,18 +56,22 @@
     <p>The app asks the author's server whether there are new notices. It sends nothing about you or your device then, and every device gets the same answer.</p>
     <p>A notice can be a question. If you write a reply and press Send, the author gets those words, which question they answer and the day, but not who sent them. They are kept until the author deletes them. Leave out anything private that you do not want to share.</p>
 
+    <h2 id="letters">Questions from the website</h2>
+    <p>When you send a question on the main page, the author's server gets your email address, the question, the language of the page and the time. A copy goes to the author's mailbox at Gmail. The answer comes from that mailbox to your address. When you reply to it, what you write is kept on the server with your question as well; attached files are only in the mailbox.</p>
+    <p>They are only used to answer you, and are kept until the author deletes them. To have that done sooner, write from the same address to <a href="mailto:darkroomvietnam@gmail.com">darkroomvietnam@gmail.com</a>. Do not put passwords or your 12-digit code into a question.</p>
+
     <h2 id="sync">Sync between your two devices</h2>
     <p>This only runs after you have typed a 12-digit code and agreed. From then on, the photos that you added to the app, your edits, saved looks and signature go between the two devices, encrypted from one to the other. The devices also tell each other their names. The author of the app gets none of it.</p>
     <p>When the devices are in different networks, they find and reach each other through servers of iroh, a service by others. It sees the network addresses and connection IDs of both devices, and may pass on the encrypted data, but cannot read it. You can turn off the connections over the internet under Sync with another device.</p>
     <p>Once you unpair the devices, they stop syncing. Photos that are already on the other device stay there until you remove them.</p>
 
-    <h2 id="trials">Get trial versions early, only on Windows</h2>
+    <h2 id="trials">Get trial versions early, not in the app from Google Play</h2>
     <p>This is off at first. If you turn it on, the app sends its 12-digit code, the kind of device and its name to the author's server each time it looks for a new version. The server keeps them with the day on which you turned it on and the day on which the app last asked, to choose which devices get trial versions. The author may add whose device it is.</p>
     <p>When you turn it off, all of that is deleted from the server. Do so before you remove the app, as it cannot tell the server any more once it is gone.</p>
 
     <h2 id="models">Downloading AI models and new versions</h2>
     <p>The AI tools run on your device. The first time, the app asks and then downloads the model from GitHub. No photo is sent.</p>
-    <p>The Windows app finds and downloads new versions from GitHub. The Android app is updated by Google Play. As when you open a website, GitHub and Google see the network address of your device.</p>
+    <p>The Windows app and the Android beta find and download new versions from GitHub. The app from Google Play is updated by Google Play. As when you open a website, GitHub and Google see the network address of your device.</p>
 
     <h2 id="differences">How the apps for Google Play and Windows differ</h2>
     <div class="scroll" tabindex="0" role="region" aria-labelledby="differences">
@@ -79,26 +86,28 @@
             </tbody>
         </table>
     </div>
+    <p>The Android beta from GitHub is like the Windows app in all five.</p>
 
     <h2 id="others">Who else may see data</h2>
-    <p>The author's server runs at Cloudflare. It uses your network address for a moment to stop too many requests, and does not keep it. Cloudflare, GitHub, Google Play and iroh handle network addresses under their own policies. All connections to these servers are encrypted.</p>
+    <p>The author's server runs at Cloudflare. It uses your network address for a moment to stop too many requests, and does not keep it. Cloudflare, GitHub, Google Play and iroh handle network addresses under their own policies. Questions from the website and the answers to them also go through Gmail, which is run by Google. All connections to these servers are encrypted.</p>
     <p>This website uses no cookies or trackers. It is on GitHub Pages, and GitHub may log the network addresses of visitors for security.</p>
 
     <h2 id="deleting">Deleting data</h2>
     <ul>
         <li><strong>Android:</strong> remove the app, or clear its data in the settings of your phone. Photos that you exported stay in your gallery.</li>
         <li><strong>Windows:</strong> removing the app leaves its library. To delete everything, remove the app and then the folder <code>%LOCALAPPDATA%\DarkRoom</code>.</li>
-        <li><strong>On the server:</strong> turn off Get trial versions early to delete what belongs to it. To have a reply deleted, get in touch and say what it said and when you sent it.</li>
+        <li><strong>On the server:</strong> turn off Get trial versions early to delete what belongs to it. To have a reply deleted, get in touch and say what it said and when you sent it. For a question from the website, see <a href="#letters">the part above</a>.</li>
     </ul>
 
     <h2 id="contact">Contact and changes</h2>
-    <p>Ask about privacy on the <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">support page on GitHub</a>. Everyone can read it, so leave out anything private. When the app sends more or less than before, this page is changed and gets a new date at the top.</p>
+    <p>Ask about privacy by email to <a href="mailto:darkroomvietnam@gmail.com">darkroomvietnam@gmail.com</a>. Your address and what you write are only used to answer you. You can also write on the <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">support page on GitHub</a>, but everyone can read that, so leave out anything private. When the app sends more or less than before, this page is changed and gets a new date at the top.</p>
 </main>
 
 <footer>
     <div class="wide">
         <nav aria-label="End of the page">
             <a href="../">Main page</a>
+            <a href="mailto:darkroomvietnam@gmail.com">Contact</a>
             <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">Support</a>
         </nav>
     </div>

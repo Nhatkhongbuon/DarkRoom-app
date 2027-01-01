@@ -6,24 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="App chỉnh ảnh miễn phí cho Windows, sắp có trên Google Play. Mở ảnh RAW, xóa vật thể bằng AI ngay trên máy, không cần tài khoản.">
     <!-- Everything comes from this page's own server. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://darkroom-count.darkroom-count.workers.dev; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <link rel="alternate" hreflang="vi" href="https://nhatkhongbuon.github.io/DarkRoom-app/">
     <link rel="alternate" hreflang="en" href="https://nhatkhongbuon.github.io/DarkRoom-app/en/">
     <link rel="icon" href="img/icon.svg">
+    <link rel="stylesheet" href="font/inter.css">
     <link rel="stylesheet" href="style.css">
     <script src="compare.js" defer></script>
+    <script src="ask.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung chính</a>
-<header class="bar wide">
-    <a class="name" href="./"><img src="img/icon.svg" alt="" width="32" height="32">Darkroom</a>
-    <nav aria-label="Trang">
-        <a class="inside" href="#features">Tính năng</a>
-        <a class="inside" href="#get">Tải app</a>
-        <a class="inside" href="#questions">Hỏi đáp</a>
-        <a href="en/" hreflang="en" lang="en">English</a>
-    </nav>
+<header class="bar">
+    <div class="wide">
+        <a class="name" href="./"><img src="img/icon.svg" alt="" width="32" height="32">Darkroom</a>
+        <nav aria-label="Trang">
+            <a class="inside" href="#features">Tính năng</a>
+            <a class="inside" href="#get">Tải app</a>
+            <a class="inside" href="#questions">Hỏi đáp</a>
+            <a href="en/" hreflang="en" lang="en">English</a>
+        </nav>
+    </div>
 </header>
 
 <main id="main">
@@ -33,38 +37,33 @@
             <p>Darkroom là app chỉnh ảnh miễn phí, không cần tài khoản. Ảnh gốc luôn được giữ nguyên.</p>
             <div class="ways">
                 <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Tải cho Windows</a>
+                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Tải bản beta cho Android</a>
                 <span class="soon">Sắp có trên Google Play</span>
             </div>
         </div>
-        <div>
+        <div class="both">
+            <img src="img/pc-train-vi.jpg" alt="Darkroom trên Windows: ảnh tàu hỏa ở giữa, các thanh Ánh sáng và Màu sắc bên phải" width="1424" height="861">
+            <img src="img/phone-light-vi.jpg" alt="Darkroom trên điện thoại: ảnh con hẻm ở trên, các thanh Ánh sáng ở dưới" width="540" height="1170">
+        </div>
+        <p class="note">Ảnh chụp từ app đang chạy: bản Windows và bản Android sắp lên Google Play.</p>
+    </div>
+
+    <section id="features" class="tiles wide" aria-label="Tính năng">
+        <div class="feature">
+            <div class="words">
+                <h2>Kéo để thấy khác biệt</h2>
+                <p>Ảnh được chỉnh bằng các thanh trượt của Darkroom.</p>
+            </div>
             <figure class="compare">
-                <img src="img/alley-after.jpg" alt="Con hẻm có hàng đồ chơi và một người đội nón lá, sau khi chỉnh, sáng và ấm hơn" width="853" height="1280">
-                <img class="first" src="img/alley-before.jpg" alt="Con hẻm trước khi chỉnh, màu trầm" width="853" height="1280">
+                <img src="img/alley-after.jpg" alt="Con hẻm có hàng đồ chơi và một người đội nón lá, sau khi chỉnh, sáng và ấm hơn" width="853" height="1280" loading="lazy">
+                <img class="first" src="img/alley-before.jpg" alt="Con hẻm trước khi chỉnh, màu trầm" width="853" height="1280" loading="lazy">
                 <span class="edge"></span>
                 <span class="tag before">Trước</span>
                 <span class="tag after">Sau</span>
                 <input type="range" min="0" max="100" step="1" value="50" aria-label="Kéo để so ảnh trước và sau khi chỉnh">
             </figure>
-            <p class="note">Kéo sang hai bên để so sánh. Ảnh được chỉnh bằng các thanh trượt của Darkroom.</p>
         </div>
-    </div>
-
-    <section id="app" class="app wide">
-        <h2>Giao diện thật trên máy tính và điện thoại</h2>
-        <p class="quiet">Cùng bộ công cụ, xếp cho vừa từng màn hình.</p>
-        <div class="both">
-            <img src="img/pc-train-vi.jpg" alt="Darkroom trên Windows: ảnh tàu hỏa ở giữa, các thanh Ánh sáng và Màu sắc bên phải" width="1424" height="861" loading="lazy">
-            <img src="img/phone-light-vi.jpg" alt="Darkroom trên điện thoại: ảnh con hẻm ở trên, các thanh Ánh sáng ở dưới" width="540" height="1170" loading="lazy">
-        </div>
-        <p class="note">Ảnh chụp từ app đang chạy: bản Windows và bản Android sắp lên Google Play.</p>
-    </section>
-
-    <section id="features" class="wide" aria-label="Tính năng">
         <div class="feature">
-            <div class="phones">
-                <img src="img/phone-curve-vi.jpg" alt="Đường cong vẽ ngay trên ảnh con hẻm" width="540" height="1170" loading="lazy">
-                <img src="img/phone-mixer-vi.jpg" alt="Trộn màu với tám màu và thanh Bão hòa của màu xanh dương" width="540" height="1170" loading="lazy">
-            </div>
             <div class="words">
                 <h2>Chỉnh kỹ từng chi tiết</h2>
                 <p>Mở ảnh RAW của nhiều hãng máy ảnh, và cả JPG, HEIC, PNG.</p>
@@ -75,19 +74,12 @@
                     <li>Áp màu và xuất nhiều ảnh một lượt</li>
                 </ul>
             </div>
-        </div>
-        <div class="feature">
-            <div>
-                <figure class="compare flat">
-                    <img src="img/wires-after.jpg" alt="Cùng cảnh đó, các dây điện lớn vắt ngang bầu trời đã được xóa" width="1280" height="853" loading="lazy">
-                    <img class="first" src="img/wires-before.jpg" alt="Tàu hỏa chạy qua phố, dây điện vắt ngang bầu trời" width="1280" height="853" loading="lazy">
-                    <span class="edge"></span>
-                    <span class="tag before">Trước</span>
-                    <span class="tag after">Sau</span>
-                    <input type="range" min="0" max="100" step="1" value="50" aria-label="Kéo để so ảnh trước và sau khi chỉnh">
-                </figure>
-                <p class="note">Kết quả thật của công cụ Tẩy xóa: các dây điện lớn bên phải đã được xóa.</p>
+            <div class="phones">
+                <img src="img/phone-curve-vi.jpg" alt="Đường cong vẽ ngay trên ảnh con hẻm" width="540" height="1170" loading="lazy">
+                <img src="img/phone-mixer-vi.jpg" alt="Trộn màu với tám màu và thanh Bão hòa của màu xanh dương" width="540" height="1170" loading="lazy">
             </div>
+        </div>
+        <div class="feature large">
             <div class="words">
                 <h2>Xóa vật thể bằng AI, không cần mạng</h2>
                 <p>Chạm vào vật thể hoặc tô lên nó, AI vẽ lại phần phía sau.</p>
@@ -97,12 +89,17 @@
                     <li>Có cả khử nhiễu, chọn chủ thể và chỉnh chân dung</li>
                 </ul>
             </div>
+            <figure class="compare">
+                <img src="img/wires-after.jpg" alt="Cùng cảnh đó, các dây điện lớn vắt ngang bầu trời đã được xóa" width="1280" height="853" loading="lazy">
+                <img class="first" src="img/wires-before.jpg" alt="Tàu hỏa chạy qua phố, dây điện vắt ngang bầu trời" width="1280" height="853" loading="lazy">
+                <span class="edge"></span>
+                <span class="tag before">Trước</span>
+                <span class="tag after">Sau</span>
+                <input type="range" min="0" max="100" step="1" value="50" aria-label="Kéo để so ảnh trước và sau khi chỉnh">
+            </figure>
+            <p class="note">Kết quả thật của công cụ Tẩy xóa: các dây điện lớn bên phải đã được xóa.</p>
         </div>
-        <div class="feature">
-            <div class="both">
-                <img src="img/pc-alley-vi.jpg" alt="Ảnh con hẻm đang mở trong Darkroom trên máy tính" width="1424" height="861" loading="lazy">
-                <img src="img/phone-colour-vi.jpg" alt="Cũng ảnh đó với cùng các mức chỉnh trên điện thoại" width="540" height="1170" loading="lazy">
-            </div>
+        <div class="feature large">
             <div class="words">
                 <h2>Chỉnh tiếp trên máy kia</h2>
                 <p>Ghép điện thoại với máy tính một lần, rồi ảnh và phần chỉnh có ở cả hai máy.</p>
@@ -112,14 +109,18 @@
                     <li>Tự động, hoặc chỉ khi bạn bấm</li>
                 </ul>
             </div>
+            <div class="both">
+                <img src="img/pc-alley-vi.jpg" alt="Ảnh con hẻm đang mở trong Darkroom trên máy tính" width="1424" height="861" loading="lazy">
+                <img src="img/phone-colour-vi.jpg" alt="Cũng ảnh đó với cùng các mức chỉnh trên điện thoại" width="540" height="1170" loading="lazy">
+            </div>
         </div>
-        <div class="feature">
-            <img class="tall" src="img/street.jpg" alt="Nắng chiếu vào một con phố có nhiều biển hiệu" width="853" height="1280" loading="lazy">
+        <div class="feature large side">
             <div class="words">
                 <h2>Ảnh là của bạn</h2>
                 <p>Không tài khoản, không quảng cáo. Ảnh không được gửi cho người làm app, và chỉ sang máy khác khi bạn bật đồng bộ.</p>
                 <p>App có đếm số máy đang dùng, không kèm tên hay mã máy. <a href="privacy/">Xem app gửi những gì</a></p>
             </div>
+            <img class="tall" src="img/street.jpg" alt="Nắng chiếu vào một con phố có nhiều biển hiệu" width="853" height="1280" loading="lazy">
         </div>
     </section>
 
@@ -134,8 +135,8 @@
                 </div>
                 <div>
                     <h3>Android</h3>
-                    <p class="quiet">Darkroom đang được chuẩn bị để lên Google Play. Khi có, đường dẫn sẽ nằm ở đây.</p>
-                    <span class="soon">Sắp có trên Google Play</span>
+                    <p class="quiet">Bản beta chạy trên điện thoại 64-bit từ Android 8. Ở trang tải, chọn tệp có đuôi .apk rồi mở nó, và cho phép cài app từ nguồn này khi máy hỏi. Darkroom cũng sắp có trên Google Play. Đó là một app riêng: phần chỉnh trong bản beta không tự chuyển sang.</p>
+                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Tới trang tải bản beta cho Android</a>
                 </div>
             </div>
         </div>
@@ -145,7 +146,7 @@
         <h2>Hỏi đáp</h2>
         <details>
             <summary>Darkroom có mất tiền không?</summary>
-            <p>Không. App miễn phí, không có quảng cáo và không bán gói nào. Bản Windows có mục Donate cho ai muốn ủng hộ tác giả; không donate thì app vẫn đủ tính năng.</p>
+            <p>Không. App miễn phí, không có quảng cáo và không bán gói nào. Bản Windows và bản beta cho Android có mục Donate cho ai muốn ủng hộ tác giả; không donate thì app vẫn đủ tính năng.</p>
         </details>
         <details>
             <summary>App có sửa vào ảnh gốc không?</summary>
@@ -167,7 +168,21 @@
             <summary>Đổi app sang tiếng Anh ở đâu?</summary>
             <p>Mở menu của app rồi chọn Ngôn ngữ. App có tiếng Việt và tiếng Anh.</p>
         </details>
-        <p>Cần hỏi thêm hay báo lỗi, hãy viết ở <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">trang hỗ trợ trên GitHub</a>. Trang đó công khai, nên đừng gửi ảnh riêng tư hay mã 12 số.</p>
+        <p>Cần hỏi thêm hay báo lỗi, hãy gửi email tới <a href="mailto:darkroomvietnam@gmail.com">darkroomvietnam@gmail.com</a> hoặc viết ở <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">trang hỗ trợ trên GitHub</a>. Trang GitHub công khai, nên đừng gửi ảnh riêng tư hay mã 12 số.</p>
+    </section>
+
+    <section id="ask" class="ask wide">
+        <h2>Gửi câu hỏi</h2>
+        <p>Người làm app trả lời bạn qua email.</p>
+        <form action="https://darkroom-count.darkroom-count.workers.dev/letter" method="post" data-sent="Đã gửi. Câu trả lời sẽ tới email của bạn, hãy xem cả thư mục Spam." data-wrong="Chưa gửi được: hãy xem lại email và câu hỏi." data-often="Lúc này có quá nhiều câu hỏi. Hãy thử lại sau, hoặc gửi email." data-failed="Chưa gửi được. Hãy kiểm tra mạng rồi thử lại, hoặc gửi email tới darkroomvietnam@gmail.com.">
+            <label for="email">Email của bạn</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <label for="question">Câu hỏi</label>
+            <textarea id="question" name="text" rows="5" maxlength="2000" required></textarea>
+            <button class="button">Gửi câu hỏi</button>
+            <p role="status"></p>
+        </form>
+        <p class="note">Email và câu hỏi chỉ được dùng để trả lời bạn. <a href="privacy/#letters">Xem được giữ ở đâu và cách xóa</a></p>
     </section>
 </main>
 
@@ -176,6 +191,7 @@
         <nav aria-label="Cuối trang">
             <a href="privacy/">Quyền riêng tư</a>
             <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/blob/main/NOTICE.md">Nguồn và giấy phép</a>
+            <a href="mailto:darkroomvietnam@gmail.com">Liên hệ</a>
             <a href="https://github.com/Nhatkhongbuon/DarkRoom-app/issues">Hỗ trợ</a>
         </nav>
         <p>Darkroom không liên kết với hãng máy ảnh nào. Google Play là nhãn hiệu của Google LLC, Windows là nhãn hiệu của Microsoft.</p>

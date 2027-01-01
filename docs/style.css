@@ -1,23 +1,23 @@
 :root {
     color-scheme: light dark;
-    --back: #dedede;
-    --raised: #f3eae2;
-    --line: #e0d2c7;
-    --text: #1c0b0a;
-    --quiet: #66544e;
-    --accent: #b91c0e;
-    --button: #c92012;
+    --back: #ffffff;
+    --raised: #f5f5f7;
+    --line: #d2d2d7;
+    --text: #1d1d1f;
+    --quiet: #6e6e73;
+    --accent: #0066cc;
+    --button: #0071e3;
     --wide: 70rem;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --back: #212121;
-        --raised: #1e1412;
-        --line: #3a2a26;
-        --text: #f8ece4;
-        --quiet: #b9a69e;
-        --accent: #ff7a62;
+        --back: #000000;
+        --raised: #1d1d1f;
+        --line: #424245;
+        --text: #f5f5f7;
+        --quiet: #a1a1a6;
+        --accent: #2997ff;
     }
 }
 
@@ -25,134 +25,172 @@
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
+/* Devices of Apple have their own font, which others may not get. Inter, from font/inter.css, is close to it. */
 body {
     margin: 0;
     background: var(--back);
     color: var(--text);
-    font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 1.0625rem/1.5 -apple-system, Inter, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.011em;
     overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
 }
 
 img { display: block; max-width: 100%; height: auto; }
-a { color: var(--accent); text-underline-offset: 0.2em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.25rem, 1.4rem + 4vw, 4.25rem); font-weight: 800; }
-h2 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.35rem); font-weight: 750; }
-h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+/* Not closer, as Vietnamese has marks above and below its letters. */
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.5rem, 1.5rem + 4.4vw, 5rem); line-height: 1.15; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem); }
+h3 { font-size: 1.5rem; }
 p { margin: 0; }
 
 .wide { width: min(100% - 2.5rem, var(--wide)); margin-inline: auto; }
 .quiet { color: var(--quiet); }
 
-.skip { position: absolute; left: 1rem; top: -4rem; z-index: 2; padding: 0.75rem 1rem; background: var(--back); }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 4; padding: 0.75rem 1rem; background: var(--back); }
 .skip:focus { top: 1rem; }
 
-/* The bar at the top */
-.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding-block: 0.75rem; }
-.bar a { display: inline-flex; align-items: center; min-height: 3rem; color: inherit; text-decoration: none; }
+/* The bar at the top, which stays there. What is below shines through it. */
+.bar {
+    position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--line);
+    background: var(--back); background: color-mix(in srgb, var(--back) 82%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+.bar .wide { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.bar a { display: inline-flex; align-items: center; min-height: 3rem; color: inherit; font-size: 0.875rem; text-decoration: none; }
 .bar a:hover { color: var(--accent); }
-.name { gap: 0.6rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; }
-.name img { width: 2rem; height: 2rem; }
-.bar nav { display: flex; gap: 0 1.5rem; }
+.bar .name { gap: 0.5rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
+.name img { width: 1.625rem; height: 1.625rem; }
+.bar nav { display: flex; gap: 2rem; }
 .bar nav .inside { display: none; }
+@media (min-width: 52rem) { .bar nav .inside { display: inline-flex; } }
 
 /* The start */
-.start { padding-block: clamp(1.5rem, 4vw, 3rem) 2.5rem; display: grid; gap: 2.5rem; align-items: center; }
-.start .words { display: grid; gap: 1.5rem; }
-.start .words > p { max-width: 34rem; font-size: 1.2rem; color: var(--quiet); }
-.start > :last-child { width: 100%; max-width: 32rem; margin-inline: auto; }
-@media (min-width: 52rem) { .start { grid-template-columns: 1.1fr 1fr; gap: 4rem; } }
-.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.start { padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 7vw, 5rem); text-align: center; }
+.start .words { display: grid; gap: 1.25rem; justify-items: center; }
+.start h1 { max-width: 56rem; }
+.start .words > p { max-width: 42rem; color: var(--quiet); font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem); line-height: 1.4; text-wrap: balance; }
+.start .both { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.start .note { margin-top: 1.25rem; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; margin-top: 0.5rem; }
 .button {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.6rem 1.6rem;
-    border-radius: 0.75rem; background: var(--button); color: #fff; font-weight: 650; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.6rem 1.5rem;
+    border-radius: 1.5rem; background: var(--button); color: #fff; font-weight: 500; text-decoration: none;
 }
-.button:hover { filter: brightness(0.85); }
-.soon { color: var(--quiet); font-weight: 600; }
+.button:hover { filter: brightness(0.9); }
+.soon { color: var(--quiet); }
+.note { color: var(--quiet); font-size: 0.875rem; }
+
+/* The app itself, in a frame like that of a device, which has to differ from the dark app and from the page. */
+.both > img, .phones > img { width: 100%; border: 0.3rem solid #86868b; border-radius: 1rem; }
+/* Each picture is as wide as its shape and its frame need for both to be equally high, so none is cut. */
+.start .both, .feature .both { display: flex; align-items: flex-start; gap: clamp(0.5rem, 2vw, 1.5rem); }
+.both > img { flex: 1.6539 1 0.6rem; min-width: 0; }
+.both > img + img { flex-grow: 0.4615; }
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; max-width: 30rem; margin-inline: auto; }
+@media (max-width: 40rem) {
+    .start .both, .feature .both { display: grid; gap: 1.25rem; }
+    .both > img + img { max-width: 15rem; margin-inline: auto; }
+}
 
 /* Before and after */
 .compare {
     --at: 50%;
-    position: relative; margin: 0; overflow: hidden; border-radius: 0.5rem; background: #1c0b0a;
+    position: relative; margin: 0; overflow: hidden; border-radius: 0.75rem; background: #000;
     cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
 .compare img { width: 100%; pointer-events: none; }
 .compare .first { position: absolute; inset: 0; height: 100%; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
-.compare .edge { position: absolute; inset-block: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: #fff3ea; pointer-events: none; }
+.compare .edge { position: absolute; inset-block: 0; left: var(--at); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
 .compare .edge::after {
-    content: "\2194"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 3rem; height: 3rem;
-    translate: -50% -50%; border-radius: 50%; background: #fff3ea; color: #1c0b0a; font-size: 1.4rem; line-height: 1;
+    content: "\2194"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+    translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: 0 2px 12px #0004; color: #1d1d1f; font-size: 1.25rem; line-height: 1;
 }
 .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .compare:focus-within:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
-.compare .tag { position: absolute; bottom: 0.9rem; padding: 0.2rem 0.75rem; border-radius: 1rem; background: #1c0b0acc; color: #fff3ea; font-size: 0.9rem; pointer-events: none; }
+.compare .tag { position: absolute; bottom: 0.9rem; padding: 0.25rem 0.8rem; border-radius: 1rem; background: #1d1d1fcc; color: #fff; font-size: 0.8125rem; pointer-events: none; }
 .compare .before { left: 0.9rem; }
 .compare .after { right: 0.9rem; }
-.note { margin-top: 0.75rem; color: var(--quiet); font-size: 0.9rem; }
 
-/* What it does */
-section { padding-block: clamp(2.5rem, 7vw, 5.5rem); scroll-margin-top: 1rem; }
-.feature { display: grid; gap: 1.5rem; align-items: center; }
-.feature + .feature { margin-top: clamp(3rem, 8vw, 6rem); }
-.feature > .tall { width: 100%; max-width: 27rem; margin-inline: auto; border-radius: 0.5rem; }
-
-/* The app itself. Each picture is as wide as its shape needs for all to be equally high, so none is cut. */
-.both > img, .phones > img { width: 100%; border-radius: 0.5rem; box-shadow: 0 0 0 1px var(--line); }
-.app { padding-bottom: 0; }
-.app h2 + p { margin-top: 0.75rem; }
-.app .both { display: grid; gap: 1.5rem; margin-top: 2rem; }
-.app .both > :last-child { max-width: 17rem; margin-inline: auto; }
+/* What it does, in tiles */
+section { padding-block: clamp(3rem, 7vw, 5.5rem); scroll-margin-top: 3rem; }
+.tiles { display: grid; gap: 1.25rem; padding-block: 0; scroll-margin-top: 4.25rem; }
+.feature, .get .both > div { min-width: 0; border-radius: 1.75rem; background: var(--raised); padding: clamp(1.5rem, 4vw, 3rem); }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-content: space-between; }
+.feature .words { display: grid; gap: 0.75rem; align-content: start; }
+.feature .words > p { font-size: 1.1875rem; line-height: 1.45; }
+.feature ul { margin: 0; padding: 0; list-style: none; color: var(--quiet); }
+.feature li { padding-block: 0.6rem; border-top: 1px solid var(--line); }
+.feature .tall { width: 100%; max-width: 27rem; margin-inline: auto; border-radius: 0.75rem; }
+.feature .note { margin-top: -0.75rem; text-align: center; }
 @media (min-width: 52rem) {
-    .app .both { grid-template-columns: 1654fr 462fr; }
-    .app .both > :last-child { max-width: none; }
-}
-.feature .both { display: grid; grid-template-columns: 1654fr 462fr; gap: 0.75rem; }
-.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 30rem; width: 100%; margin-inline: auto; }
-.feature .words { display: grid; gap: 1rem; }
-.feature ul { margin: 0; padding-left: 1.2rem; color: var(--quiet); }
-.feature li + li { margin-top: 0.35rem; }
-.feature li::marker { color: var(--accent); }
-
-@media (min-width: 52rem) {
-    .bar nav .inside { display: inline-flex; }
-    .feature { grid-template-columns: 1fr 1fr; gap: 4rem; }
-    .feature:nth-of-type(even) > :first-child { order: 1; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .large { grid-column: 1 / -1; }
+    .large .words { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 3rem; }
+    .large ul { grid-area: 1 / 2 / span 2; }
+    .side { grid-template-columns: 1fr 1fr; align-items: center; }
+    .side .words { grid-template-columns: 1fr; gap: 1.25rem; }
 }
 
 /* Getting it */
-.get { background: var(--raised); border-block: 1px solid var(--line); }
-.get .both { display: grid; gap: 2.5rem; margin-top: 2rem; }
-.get .both > div { display: grid; gap: 1rem; align-content: start; justify-items: start; }
-@media (min-width: 52rem) { .get .both { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+.get h2, .questions h2 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); text-align: center; }
+.get .both { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+.get .both > div { display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; justify-items: start; }
+@media (min-width: 52rem) { .get .both { grid-template-columns: 1fr 1fr; } }
 
 /* Questions */
-.questions { max-width: 46rem; }
-.questions h2 { margin-bottom: 1.5rem; }
+.questions { max-width: 50rem; padding-top: 0; scroll-margin-top: 5rem; }
+.questions h2 { margin-bottom: 2rem; }
 details { border-top: 1px solid var(--line); }
 details:last-of-type { border-bottom: 1px solid var(--line); }
-summary { padding-block: 1rem; font-weight: 650; cursor: pointer; }
-summary::marker { color: var(--accent); }
-details p { padding-bottom: 1.25rem; color: var(--quiet); }
-.questions > p { margin-top: 1.75rem; }
+summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem;
+    font-size: 1.1875rem; font-weight: 600; cursor: pointer; list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; flex: none; color: var(--quiet); font-size: 1.75rem; font-weight: 300; line-height: 1; }
+details[open] summary::after { content: "\2212"; }
+details p { padding-bottom: 1.5rem; color: var(--quiet); }
+.questions > p { margin-top: 2rem; color: var(--quiet); text-align: center; text-wrap: balance; }
+
+/* Asking the author */
+.ask { max-width: 50rem; padding-top: 0; scroll-margin-top: 5rem; }
+.ask h2 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); text-align: center; }
+.ask h2 + p { margin-top: 0.75rem; color: var(--quiet); text-align: center; }
+.ask form { display: grid; gap: 0.5rem; margin-top: 2rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 1.75rem; background: var(--raised); }
+.ask label { font-weight: 600; }
+/* As large as the text, or else an iPhone makes the whole page larger when somebody writes. */
+.ask :is(input, textarea) { width: 100%; min-height: 3rem; margin-bottom: 0.75rem; padding: 0.7rem 1rem; border: 1px solid var(--quiet); border-radius: 0.75rem; background: var(--back); color: var(--text); font: inherit; letter-spacing: inherit; }
+.ask textarea { resize: vertical; }
+.ask button { justify-self: start; border: 0; font: inherit; font-weight: 500; letter-spacing: inherit; cursor: pointer; }
+.ask button:disabled { opacity: 0.5; cursor: default; }
+.ask [role=status]:empty { display: none; }
+.ask [role=status] { margin-top: 0.5rem; font-weight: 600; }
+.ask .bad::before { content: "! "; }
+.ask .note { margin-top: 1rem; text-align: center; }
 
 /* The page on privacy */
-.text { max-width: 46rem; padding-block: 1.5rem 4rem; }
-.text h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem); }
-.text h2 { margin-top: 2.75rem; font-size: 1.4rem; }
+.text { max-width: 46rem; padding-block: clamp(2.5rem, 6vw, 4.5rem) 5rem; }
+.text h1 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); }
+.text h2 { margin-top: 3rem; font-size: 1.5rem; scroll-margin-top: 4.5rem; }
 .text p, .text ul { margin-top: 0.9rem; }
 .text ul { padding-left: 1.3rem; }
 .text li + li { margin-top: 0.4rem; }
-.text .short { margin-top: 1.75rem; padding: 1.25rem 1.5rem; border-radius: 1rem; background: var(--raised); }
+.text .short { margin-top: 2rem; padding: 1.5rem 1.75rem; border-radius: 1.25rem; background: var(--raised); }
 .text .short ul { margin-top: 0.5rem; }
 .scroll { margin-top: 1.25rem; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th, td { padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th, strong { font-weight: 600; }
 
-footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--quiet); font-size: 0.95rem; }
-footer .wide { display: grid; gap: 0.5rem; }
-footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-footer a { display: inline-flex; align-items: center; min-height: 3rem; }
+footer { padding-block: 1.25rem 2.5rem; background: var(--raised); color: var(--quiet); font-size: 0.8125rem; }
+footer .wide { display: grid; gap: 0.75rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+footer nav:not(:last-child) { border-bottom: 1px solid var(--line); }
+footer a { display: inline-flex; align-items: center; min-height: 3rem; color: inherit; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
