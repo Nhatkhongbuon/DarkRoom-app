@@ -23,6 +23,7 @@
         <a class="name" href="./"><img src="img/icon.svg" alt="" width="32" height="32">Darkroom</a>
         <nav aria-label="Trang">
             <a class="inside" href="#features">Tính năng</a>
+            <a class="inside" href="#films">Màu film</a>
             <a class="inside" href="#get">Tải app</a>
             <a class="inside" href="#questions">Hỏi đáp</a>
             <a href="en/" hreflang="en" lang="en">English</a>
@@ -34,11 +35,11 @@
     <div class="start wide">
         <div class="words">
             <h1>Chỉnh ảnh RAW và JPG ngay trên máy của bạn</h1>
-            <p>Darkroom là app chỉnh ảnh miễn phí, không cần tài khoản. Ảnh gốc luôn được giữ nguyên.</p>
+            <p>Darkroom là app chỉnh ảnh miễn phí với 50 màu film có sẵn, không cần tài khoản. Ảnh gốc luôn được giữ nguyên.</p>
             <div class="ways">
-                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Tải cho Windows</a>
-                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Tải bản beta cho Android</a>
-                <span class="soon">Sắp có trên Google Play</span>
+                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Windows</a>
+                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Android beta</a>
+                <span class="soon">Google Play sắp có</span>
             </div>
         </div>
         <div class="both">
@@ -49,19 +50,35 @@
     </div>
 
     <section id="features" class="tiles wide" aria-label="Tính năng">
-        <div class="feature">
+        <div id="films" class="feature">
             <div class="words">
-                <h2>Kéo để thấy khác biệt</h2>
-                <p>Ảnh được chỉnh bằng các thanh trượt của Darkroom.</p>
+                <h2>50 màu film có sẵn</h2>
+                <p>Chọn một màu rồi kéo qua lại để thấy khác biệt. Trong app, bạn xem trước từng màu ngay trên ảnh của mình và chỉnh được độ đậm nhạt.</p>
             </div>
-            <figure class="compare">
-                <img src="img/alley-after.jpg" alt="Con hẻm có hàng đồ chơi và một người đội nón lá, sau khi chỉnh, sáng và ấm hơn" width="853" height="1280" loading="lazy">
-                <img class="first" src="img/alley-before.jpg" alt="Con hẻm trước khi chỉnh, màu trầm" width="853" height="1280" loading="lazy">
-                <span class="edge"></span>
-                <span class="tag before">Trước</span>
-                <span class="tag after">Sau</span>
-                <input type="range" min="0" max="100" step="1" value="50" aria-label="Kéo để so ảnh trước và sau khi chỉnh">
-            </figure>
+            <div class="films">
+                <figure class="compare">
+                    <img class="look" data-look="6" src="img/film-6.jpg" alt="Cùng ảnh đó sau khi áp màu film" width="853" height="1280" loading="lazy">
+                    <img class="look" data-look="37" src="img/film-37.jpg" alt="Cùng ảnh đó sau khi áp màu film" width="853" height="1280" loading="lazy">
+                    <img class="look" data-look="38" src="img/film-38.jpg" alt="Cùng ảnh đó sau khi áp màu film" width="853" height="1280" loading="lazy">
+                    <img class="look" data-look="32" src="img/film-32.jpg" alt="Cùng ảnh đó sau khi áp màu film" width="853" height="1280" loading="lazy">
+                    <img class="look" data-look="49" src="img/film-49.jpg" alt="Cùng ảnh đó sau khi áp màu film" width="853" height="1280" loading="lazy">
+                    <img class="first" src="img/alley-before.jpg" alt="Con hẻm có hàng đồ chơi và một người đội nón lá, ảnh gốc" width="853" height="1280" loading="lazy">
+                    <span class="edge"></span>
+                    <span class="tag before">Ảnh gốc</span>
+                    <span class="tag after">Màu film</span>
+                    <input type="range" min="0" max="100" step="1" value="50" aria-label="Kéo để so ảnh gốc với ảnh đã áp màu film">
+                </figure>
+                <details class="looks">
+                    <summary><span>Màu film</span><span class="now"></span></summary>
+                    <div role="radiogroup" aria-label="Chọn màu film">
+                        <label><input type="radio" name="look" checked><span>Rực rỡ</span></label>
+                        <label><input type="radio" name="look"><span>Xanh và cam</span></label>
+                        <label><input type="radio" name="look"><span>Xanh mát</span></label>
+                        <label><input type="radio" name="look"><span>Phai như ảnh cũ</span></label>
+                        <label><input type="radio" name="look"><span>Đen trắng cổ điển</span></label>
+                    </div>
+                </details>
+            </div>
         </div>
         <div class="feature">
             <div class="words">
@@ -69,7 +86,7 @@
                 <p>Mở ảnh RAW của nhiều hãng máy ảnh, và cả JPG, HEIC, PNG.</p>
                 <ul>
                     <li>Ánh sáng, đường cong, trộn màu và phân màu</li>
-                    <li>Bộ màu film, nhập thêm được preset .xmp</li>
+                    <li>50 màu film, nhập thêm được preset .xmp</li>
                     <li>Chỉnh riêng chủ thể, nền, vật thể hay vùng bạn tự vẽ</li>
                     <li>Áp màu và xuất nhiều ảnh một lượt</li>
                 </ul>
@@ -131,12 +148,12 @@
                 <div>
                     <h3>Windows 10 và 11</h3>
                     <p class="quiet">Ở trang tải, chọn tệp có đuôi .msi rồi mở nó. Bộ cài chưa có chữ ký số nên Windows có thể cảnh báo: chọn Thông tin thêm, rồi Vẫn chạy. Từ lần sau, app tự báo khi có bản mới.</p>
-                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Tới trang tải cho Windows</a>
+                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Tải cho Windows</a>
                 </div>
                 <div>
                     <h3>Android</h3>
                     <p class="quiet">Bản beta chạy trên điện thoại 64-bit từ Android 8. Ở trang tải, chọn tệp có đuôi .apk rồi mở nó, và cho phép cài app từ nguồn này khi máy hỏi. Darkroom cũng sắp có trên Google Play. Đó là một app riêng: phần chỉnh trong bản beta không tự chuyển sang.</p>
-                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Tới trang tải bản beta cho Android</a>
+                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Tải bản beta cho Android</a>
                 </div>
             </div>
         </div>

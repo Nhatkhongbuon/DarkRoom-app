@@ -23,6 +23,7 @@
         <a class="name" href="./"><img src="../img/icon.svg" alt="" width="32" height="32">Darkroom</a>
         <nav aria-label="Page">
             <a class="inside" href="#features">Features</a>
+            <a class="inside" href="#films">Film looks</a>
             <a class="inside" href="#get">Download</a>
             <a class="inside" href="#questions">Questions</a>
             <a href="../" hreflang="vi" lang="vi">Tiếng Việt</a>
@@ -34,11 +35,11 @@
     <div class="start wide">
         <div class="words">
             <h1>Edit RAW and JPG photos on your own device</h1>
-            <p>Darkroom is a free photo editor that needs no account. Your originals always stay as they are.</p>
+            <p>Darkroom is a free photo editor with 50 film looks built in, and it needs no account. Your originals always stay as they are.</p>
             <div class="ways">
-                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Download for Windows</a>
-                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Download the Android beta</a>
-                <span class="soon">Coming soon to Google Play</span>
+                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Windows</a>
+                <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Android beta</a>
+                <span class="soon">Google Play soon</span>
             </div>
         </div>
         <div class="both">
@@ -49,19 +50,35 @@
     </div>
 
     <section id="features" class="tiles wide" aria-label="Features">
-        <div class="feature">
+        <div id="films" class="feature">
             <div class="words">
-                <h2>Drag to see the difference</h2>
-                <p>The photo was edited with the sliders of Darkroom.</p>
+                <h2>50 film looks, built in</h2>
+                <p>Choose a look and drag to see the difference. In the app, you preview each one on your own photo and set how strong it is.</p>
             </div>
-            <figure class="compare">
-                <img src="../img/alley-after.jpg" alt="An alley with a toy stall and a person in a conical hat, brighter and warmer after editing" width="853" height="1280" loading="lazy">
-                <img class="first" src="../img/alley-before.jpg" alt="The alley before editing, in muted colours" width="853" height="1280" loading="lazy">
-                <span class="edge"></span>
-                <span class="tag before">Before</span>
-                <span class="tag after">After</span>
-                <input type="range" min="0" max="100" step="1" value="50" aria-label="Drag to compare the photo before and after editing">
-            </figure>
+            <div class="films">
+                <figure class="compare">
+                    <img class="look" data-look="6" src="../img/film-6.jpg" alt="The same photo with a film look" width="853" height="1280" loading="lazy">
+                    <img class="look" data-look="37" src="../img/film-37.jpg" alt="The same photo with a film look" width="853" height="1280" loading="lazy">
+                    <img class="look" data-look="38" src="../img/film-38.jpg" alt="The same photo with a film look" width="853" height="1280" loading="lazy">
+                    <img class="look" data-look="32" src="../img/film-32.jpg" alt="The same photo with a film look" width="853" height="1280" loading="lazy">
+                    <img class="look" data-look="49" src="../img/film-49.jpg" alt="The same photo with a film look" width="853" height="1280" loading="lazy">
+                    <img class="first" src="../img/alley-before.jpg" alt="An alley with a toy stall and a person in a conical hat, the original photo" width="853" height="1280" loading="lazy">
+                    <span class="edge"></span>
+                    <span class="tag before">Original</span>
+                    <span class="tag after">Film look</span>
+                    <input type="range" min="0" max="100" step="1" value="50" aria-label="Drag to compare the original photo with the film look">
+                </figure>
+                <details class="looks">
+                    <summary><span>Film look</span><span class="now"></span></summary>
+                    <div role="radiogroup" aria-label="Choose a film look">
+                        <label><input type="radio" name="look" checked><span>Vivid</span></label>
+                        <label><input type="radio" name="look"><span>Teal and orange</span></label>
+                        <label><input type="radio" name="look"><span>Cool blue</span></label>
+                        <label><input type="radio" name="look"><span>Faded</span></label>
+                        <label><input type="radio" name="look"><span>Classic black and white</span></label>
+                    </div>
+                </details>
+            </div>
         </div>
         <div class="feature">
             <div class="words">
@@ -69,7 +86,7 @@
                 <p>Open RAW photos from many makers of cameras, and JPG, HEIC and PNG as well.</p>
                 <ul>
                     <li>Light, curves, colour mixer and grading</li>
-                    <li>Film looks, and your own .xmp presets</li>
+                    <li>50 film looks, and your own .xmp presets</li>
                     <li>Edit only the subject, the background, an object or an area that you paint</li>
                     <li>Apply a look to many photos and export them in one go</li>
                 </ul>
@@ -131,12 +148,12 @@
                 <div>
                     <h3>Windows 10 and 11</h3>
                     <p class="quiet">On the download page, choose the file that ends in .msi and open it. The installer is not signed yet, so Windows may warn you: choose More info, then Run anyway. After that, the app tells you when there is a new version. It starts in Vietnamese, and you can switch it to English in its menu.</p>
-                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Go to the download for Windows</a>
+                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/0.22.0">Download for Windows</a>
                 </div>
                 <div>
                     <h3>Android</h3>
                     <p class="quiet">The beta runs on 64-bit phones with Android 8 or later. On the download page, choose the file that ends in .apk and open it, and allow apps from this source when your phone asks. Darkroom is also coming soon to Google Play. That will be a separate app: edits made in the beta do not move to it by themselves.</p>
-                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Go to the download of the Android beta</a>
+                    <a class="button" href="https://github.com/Nhatkhongbuon/DarkRoom-app/releases/tag/v0.22.0">Download the Android beta</a>
                 </div>
             </div>
         </div>

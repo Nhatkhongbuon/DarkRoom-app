@@ -8,6 +8,8 @@
     --accent: #0066cc;
     --button: #de2416;
     --wide: 70rem;
+    --frame: #86868b;
+    --thick: 0.3rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -18,6 +20,7 @@
         --text: #ffffff;
         --quiet: #a1a1a6;
         --accent: #2997ff;
+        --frame: #86868b;
     }
 }
 
@@ -78,22 +81,29 @@ p { margin: 0; }
 .ways { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem 1.5rem; margin-top: 0.5rem; }
 .button {
     display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.6rem 1.5rem;
-    border-radius: 1.5rem; background: var(--button); color: #fff; font-weight: 500; text-decoration: none;
+    border-radius: 0.75rem; background: var(--button); color: #fff; font-weight: 500; text-decoration: none;
 }
 .button:hover { filter: brightness(0.9); }
 .soon { color: var(--quiet); }
+.start .button::before { content: "\2193"; content: "\2193" / ""; margin-right: 0.4em; }
+/* All ways to get it stay on one line, also on a small phone. Longer words would begin another one. */
+@media (max-width: 40rem) {
+    .start .ways { gap: 0.5rem; }
+    .start .ways > * { font-size: clamp(0.65rem, 3.2vw, 1rem); white-space: nowrap; }
+    .start .button { min-height: 2.75rem; padding-inline: 0.65em; }
+    .get .button { padding-inline: 1rem; }
+}
 .note { color: var(--quiet); font-size: 0.875rem; }
 
 /* The app itself, in a frame like that of a device, which has to differ from the dark app and from the page. */
-.both > img, .phones > img { width: 100%; border: 0.3rem solid #86868b; border-radius: 1rem; }
-/* Each picture is as wide as its shape and its frame need for both to be equally high, so none is cut. */
+.both > img, .phones > img { width: 100%; border: var(--thick) solid var(--frame); border-radius: 1rem; }
+/* Each picture is as wide as its shape and its frame need for both to be equally high, so none is cut. On phones the frame is thinner. */
 .start .both, .feature .both { display: flex; align-items: flex-start; gap: clamp(0.5rem, 2vw, 1.5rem); }
-.both > img { flex: 1.6539 1 0.6rem; min-width: 0; }
+.both > img { flex: 1.6539 1 calc(2 * var(--thick)); min-width: 0; }
 .both > img + img { flex-grow: 0.4615; }
 .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; max-width: 30rem; margin-inline: auto; }
 @media (max-width: 40rem) {
-    .start .both, .feature .both { display: grid; gap: 1.25rem; }
-    .both > img + img { max-width: 15rem; margin-inline: auto; }
+    .both > img { flex-basis: var(--thick); border-width: calc(var(--thick) / 2); border-radius: 0.5rem; }
 }
 
 /* Before and after */
@@ -115,9 +125,39 @@ p { margin: 0; }
 .compare .before { left: 0.9rem; }
 .compare .after { right: 0.9rem; }
 
+/* One photo in some of the film looks. The first look gives the shape and lies below, the chosen one covers it. No script is needed. */
+.films { display: grid; gap: 1.25rem; }
+.compare .look { position: absolute; inset: 0; height: 100%; visibility: hidden; }
+.compare .look:first-child { position: static; height: auto; visibility: visible; }
+.films:has(label:nth-child(2) :checked) .look:nth-child(2), .films:has(label:nth-child(3) :checked) .look:nth-child(3),
+.films:has(label:nth-child(4) :checked) .look:nth-child(4), .films:has(label:nth-child(5) :checked) .look:nth-child(5) { visibility: visible; }
+/* One box with the chosen look. Its list opens right below it, over what follows. compare.js writes the name into it and closes it. */
+.films .looks { position: relative; width: min(100%, 22rem); margin-inline: auto; border: 0; }
+.films .looks summary {
+    display: flex; align-items: center; justify-content: flex-start; gap: 0.6rem; min-height: 3rem; padding: 0.5rem 1.1rem;
+    border: 1px solid var(--line); border-radius: 0.75rem; background: var(--back); font-size: 1rem; font-weight: 400; cursor: pointer;
+}
+.films .looks summary span { color: var(--quiet); white-space: nowrap; }
+.films .looks summary .now { flex: 1; min-width: 0; overflow: hidden; color: var(--text); font-weight: 500; text-overflow: ellipsis; }
+.films .looks summary::after {
+    content: ""; width: 0.5rem; height: 0.5rem; margin: -0.3rem 0 0 auto; border: solid var(--quiet); border-width: 0 2px 2px 0; rotate: 45deg;
+}
+.films .looks[open] summary::after { content: ""; margin-top: 0.3rem; rotate: 225deg; }
+.looks > div {
+    position: absolute; z-index: 2; top: calc(100% + 0.4rem); inset-inline: 0; padding: 0.35rem; scroll-margin-block: 5rem 1rem;
+    border: 1px solid var(--line); border-radius: 0.75rem; background: var(--back); box-shadow: 0 8px 30px #0003;
+}
+.looks label { position: relative; display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.4rem 0.75rem; border-radius: 0.5rem; cursor: pointer; }
+.looks label:hover, .looks label:has(:checked) { background: var(--raised); }
+.looks label:has(:checked) { font-weight: 500; }
+.looks label:has(:checked)::after { content: "\2713"; content: "\2713" / ""; margin-left: auto; }
+.looks label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: -3px; }
+.looks input { position: absolute; opacity: 0; pointer-events: none; }
+
 /* What it does, in tiles */
 section { padding-block: clamp(3rem, 7vw, 5.5rem); scroll-margin-top: 3rem; }
-.tiles { display: grid; gap: 1.25rem; padding-block: 0; scroll-margin-top: 4.25rem; }
+.tiles { display: grid; gap: 1.25rem; padding-block: 0; }
+.tiles, #films { scroll-margin-top: 4.25rem; }
 .feature, .get .both > div { min-width: 0; border-radius: 1.75rem; background: var(--raised); padding: clamp(1.5rem, 4vw, 3rem); }
 .feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-content: space-between; }
 .feature .words { display: grid; gap: 0.75rem; align-content: start; }
@@ -194,3 +234,13 @@ footer a { display: inline-flex; align-items: center; min-height: 3rem; color: i
 footer a:hover { text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* What the editor can add: a heading with a text, a button or photos in the middle of the page */
+.plain { text-align: center; }
+.plain > p { max-width: 42rem; margin: 1rem auto 0; color: var(--quiet); font-size: 1.1875rem; line-height: 1.45; text-wrap: balance; }
+.plain .ways { margin-top: 2rem; }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(9rem, 20%), 1fr)); gap: 1.25rem; align-items: start; margin-top: 2.5rem; }
+.photos figure { margin: 0; }
+.photos img { width: 100%; border: var(--thick) solid var(--frame); border-radius: 1rem; }
+.photos figcaption { margin-top: 0.6rem; color: var(--quiet); font-size: 0.9375rem; }
+.text > img { margin-top: 1.25rem; border-radius: 0.75rem; }
